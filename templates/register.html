@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card glass-card mt-5">
+            <div class="card-body p-5">
+                <h2 class="mb-4 text-center text-gradient">Create Account</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Username</label>
+                        <input type="text" name="username" class="form-control py-2" placeholder="Choose a username"
+                            required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control py-2" placeholder="Create a password"
+                            required>
+                    </div>
+                    <button class="btn btn-primary w-100 py-2 mt-2">Create Account</button>
+                </form>
+                <p class="mt-4 text-center text-muted">
+                    Already have an account? <a href="/" class="text-primary fw-bold text-decoration-none">Login
+                        here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ================= ENROLLED COURSES ================= -->
+<h3 class="mb-3 text-gradient">My Enrolled Courses</h3>
+
+{% if courses_data %}
+<div class="row mb-5">
+    {% for item in courses_data %}
+    <div class="col-md-4">
+        <div class="card glass-card mb-3 h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ item.course.title }}</h5>
+                <p class="card-text text-muted">{{ item.course.description|truncatewords:20 }}</p>
+
+                <div class="progress mb-3" style="height: 10px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ item.progress }}%;"
+                        aria-valuenow="{{ item.progress }}" aria-valuemin="0" aria-valuemax="100">
+                    </div>
+                </div>
+                <small class="text-muted">{{ item.progress }}% Completed</small>
+
+                <div class="mt-3">
+                    <a href="{% url 'course_detail' item.course.id %}" class="btn btn-primary btn-sm w-100">Continue
+                        Learning</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">You are not enrolled in any course yet.</p>
+{% endif %}
+
+<hr class="border-secondary">
+
+<!-- ================= RECOMMENDED COURSES ================= -->
+<h3 class="mb-3 text-gradient">Recommended For You</h3>
+
+{% if recommended_courses %}
+<div class="row">
+    {% for course in recommended_courses %}
+    <div class="col-md-4">
+        <div class="card glass-card mb-3 h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ course.title }}</h5>
+                <p class="card-text text-muted">{{ course.description|truncatewords:20 }}</p>
+                <p class="h5 mb-3 text-warning">₹{{ course.price }}</p>
+
+                {% if course.is_paid %}
+                <a href="{% url 'payment_create' course.id %}" class="btn btn-outline-warning w-100">
+                    Buy Now
+                </a>
+                {% else %}
+                <!-- Assuming there's a free enroll endpoint, otherwise reuse payment flow with 0 price or specific view -->
+                <a href="#" class="btn btn-outline-success w-100">
+                    Enroll Free
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No new recommendations at the moment.</p>
+{% endif %}
+
+{% endblock %}

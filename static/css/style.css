@@ -1,0 +1,96 @@
+/* Global Styles */
+body {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-family: 'Inter', sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #111111;
+    font-weight: 700;
+}
+
+/* Glassmorphism Card (Light Mode) */
+.glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+    color: #2f89fc;
+    /* Blue accent */
+}
+
+/* Gradient Text */
+.text-gradient {
+    background: linear-gradient(90deg, #2f89fc 0%, #5d55fa 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(90deg, #2f89fc, #5d55fa);
+    border: none;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(47, 137, 252, 0.3);
+}
+
+.btn-outline-warning {
+    color: #d63384;
+    border-color: #d63384;
+}
+
+.btn-outline-warning:hover {
+    background-color: #d63384;
+    color: #fff;
+}
+
+/* Inputs */
+.form-control,
+.form-select {
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    color: #212529;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #fff;
+    border-color: #2f89fc;
+    color: #212529;
+    box-shadow: 0 0 0 0.25rem rgba(47, 137, 252, 0.25);
+}
+
+/* Navbar (Custom Overrides if needed, but better to change HTML classes) */
+.navbar-brand {
+    font-weight: 800;
+    color: #2f89fc !important;
+    letter-spacing: 1px;
+}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Available Courses</h3>
+
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5>{{ course.title }}</h5>
+                <p>{{ course.description }}</p>
+                <p><strong>₹{{ course.price }}</strong></p>
+
+                {% if course.is_paid %}
+                    <a href="/pay/{{ course.id }}/" class="btn btn-primary">Buy Now</a>
+                {% else %}
+                    <a href="/enroll/{{ course.id }}/" class="btn btn-success">Enroll Free</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

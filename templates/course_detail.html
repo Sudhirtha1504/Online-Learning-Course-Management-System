@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+
+<div class="row">
+    <!-- Course Info -->
+    <div class="col-md-8">
+        <h1 class="text-gradient mb-4">{{ course.title }}</h1>
+        <p class="lead text-muted">{{ course.description }}</p>
+
+        <div class="d-flex align-items-center mb-5">
+            {% if is_enrolled %}
+            <span class="badge bg-success me-2">Enrolled</span>
+            {% else %}
+            <span class="badge bg-secondary me-2">Not Enrolled</span>
+            {% endif %}
+
+            <span class="text-warning h5 mb-0">
+                {% if course.is_paid %}
+                ₹{{ course.price }}
+                {% else %}
+                Free
+                {% endif %}
+            </span>
+        </div>
+
+        <h3 class="mb-4">Course Content</h3>
+
+        <div class="accordion" id="modulesAccordion">
+            {% for module in modules %}
+            <div class="accordion-item bg-white border-light shadow-sm mb-2 rounded overflow-hidden">
+                <h2 class="accordion-header" id="heading{{ module.id }}">
+                    <button class="accordion-button collapsed bg-white text-dark fw-bold" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#collapse{{ module.id }}" aria-expanded="false"
+                        aria-controls="collapse{{ module.id }}">
+                        {{ module.title }}
+                    </button>
+                </h2>
+                <div id="collapse{{ module.id }}" class="accordion-collapse collapse"
+                    aria-labelledby="heading{{ module.id }}" data-bs-parent="#modulesAccordion">
+                    <div class="accordion-body bg-light">
+                        <ul class="list-group list-group-flush rounded">
+                            {% for lesson in module.lesson_set.all %}
+                            <li
+                                class="list-group-item bg-white text-dark d-flex justify-content-between align-items-center border-light">
+                                <span>
+                                    <i class="bi bi-play-circle-fill text-primary me-2"></i> {{ lesson.title }}
+                                </span>
+                                {% if is_enrolled %}
+                                <a href="{% url 'lesson_detail' lesson.id %}"
+                                    class="btn btn-sm btn-outline-primary px-3">Watch</a>
+                                {% else %}
+                                <i class="bi bi-lock-fill text-muted"></i>
+                                {% endif %}
+                            </li>
+                            {% empty %}
+                            <li class="list-group-item bg-white text-muted">No lessons yet.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">No modules added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="col-md-8 mt-5">
+        <h3 class="mb-4">Student Reviews</h3>
+
+        {% for review in reviews %}
+        <div class="card glass-card mb-3 border-0">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="card-title mb-0 text-dark fw-bold">{{ review.user.username }}</h6>
+                    <span class="text-warning h6 mb-0">
+                        {% if review.rating >= 1 %}★{% else %}☆{% endif %}
+                        {% if review.rating >= 2 %}★{% else %}☆{% endif %}
+                        {% if review.rating >= 3 %}★{% else %}☆{% endif %}
+                        {% if review.rating >= 4 %}★{% else %}☆{% endif %}
+                        {% if review.rating >= 5 %}★{% else %}☆{% endif %}
+                    </span>
+                </div>
+                <p class="card-text text-muted mb-0">"{{ review.comment }}"</p>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No reviews yet.</p>
+        {% endfor %}
+
+        <!-- Add Review Form -->
+        {% if is_completed %}
+        <div class="card glass-card mt-4 border-0">
+            <div class="card-body p-4">
+                <h5 class="card-title mb-4 text-dark">Leave a Review</h5>
+                <form action="{% url 'add_review' course.id %}" method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Rating</label>
+                        <select name="rating" class="form-select border-light">
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Comment</label>
+                        <textarea name="comment" rows="3" class="form-control border-light"
+                            placeholder="Share your experience..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4">Submit Review</button>
+                </form>
+            </div>
+        </div>
+        {% elif is_enrolled %}
+        <div class="alert alert-primary bg-white border-0 shadow-sm mt-4">
+            <i class="bi bi-info-circle-fill me-2"></i> Complete the course to leave a review!
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Sidebar / CTA -->
+    <div class="col-md-4">
+        <div class="card glass-card sticky-top border-0" style="top: 2rem;">
+            <div class="card-body p-4">
+                <h4 class="card-title text-center mb-4">
+                    {% if is_enrolled %}
+                    Welcome Back!
+                    {% else %}
+                    Enroll Now
+                    {% endif %}
+                </h4>
+
+                {% if is_enrolled %}
+                <div class="progress mb-3" style="height: 10px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: 0%" aria-valuenow="0"
+                        aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <p class="text-center text-muted small mb-4">You have 0% progress</p>
+                <button class="btn btn-primary w-100 py-2">Continue Learning</button>
+                {% else %}
+                {% if course.is_paid %}
+                <a href="{% url 'payment_create' course.id %}" class="btn btn-primary w-100 mb-3 py-2">Buy for ₹{{
+                    course.price }}</a>
+                {% else %}
+                <a href="{% url 'enroll_free_course' course.id %}" class="btn btn-success w-100 mb-3 py-2">Enroll for
+                    Free</a>
+                {% endif %}
+                <p class="text-muted small text-center mb-0">Full lifetime access. 30-day money-back guarantee.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .accordion-button:not(.collapsed) {
+        color: #2f89fc;
+        background-color: rgba(47, 137, 252, 0.05);
+    }
+
+    .accordion-button::after {
+        opacity: 0.5;
+    }
+</style>
+
+</style>
+
+{% endblock %}
